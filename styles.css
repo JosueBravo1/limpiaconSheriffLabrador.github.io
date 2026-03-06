@@ -1,0 +1,1066 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+body {
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial Rounded', sans-serif;
+}
+
+.game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('imagenes/fondo-casa.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+    transition: background-image 0.5s ease;
+}
+
+/* ========== PERSONAJE SHERIFF ========== */
+.personaje-guia {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+}
+
+.personaje-imagen.sheriff {
+    width: min(280px, 40vw);
+    height: auto;
+    cursor: pointer;
+    pointer-events: auto;
+    animation: sheriff-flotar 3s ease infinite;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5));
+    border-radius: 50%;
+    border: 8px solid #FFD700;
+    background: white;
+    padding: 10px;
+}
+
+@keyframes sheriff-flotar {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-15px) rotate(-3deg); }
+    75% { transform: translateY(-15px) rotate(3deg); }
+}
+
+.sheriff-placa {
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    background: #FFD700;
+    color: #B22222;
+    font-size: 24px;
+    font-weight: bold;
+    padding: 10px 25px;
+    border-radius: 50px;
+    border: 4px solid white;
+    box-shadow: 0 8px 0 #B8860B;
+    transform: rotate(-10deg);
+    pointer-events: auto;
+    cursor: pointer;
+    animation: brillo-placa 2s ease infinite;
+    z-index: 1001;
+}
+
+@keyframes brillo-placa {
+    0%, 100% { filter: brightness(1); transform: rotate(-10deg) scale(1); }
+    50% { filter: brightness(1.3); transform: rotate(-10deg) scale(1.1); }
+}
+
+.burbuja-habla.sheriff-burbuja {
+    background: #FFF9E6;
+    padding: 25px 35px;
+    border-radius: 60px 60px 60px 15px;
+    border: 8px solid #FFD700;
+    margin-bottom: 25px;
+    font-size: clamp(24px, 5vw, 32px);
+    color: #333;
+    max-width: 500px;
+    text-align: left;
+    animation: aparecer 0.3s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    pointer-events: auto;
+    cursor: pointer;
+    position: relative;
+}
+
+.burbuja-habla.sheriff-burbuja::after {
+    content: '';
+    position: absolute;
+    bottom: -25px;
+    right: 35px;
+    width: 0;
+    height: 0;
+    border-left: 30px solid transparent;
+    border-right: 0 solid transparent;
+    border-top: 30px solid #FFD700;
+}
+
+.sheriff-titulo {
+    display: block;
+    color: #B22222;
+    font-weight: bold;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.sheriff-mensaje {
+    display: block;
+    font-size: 1.1em;
+    color: #2C3E50;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: scale(0.8) translateX(40px); }
+    to { opacity: 1; transform: scale(1) translateX(0); }
+}
+
+/* ========== PANTALLAS ========== */
+.pantallas-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.pantalla {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    overflow-y: auto;
+    padding: 30px;
+}
+
+.pantalla.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ========== MENÚ PRINCIPAL ========== */
+.menu-principal {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(8px);
+}
+
+.titulo-juego {
+    font-size: clamp(60px, 12vw, 100px);
+    color: #FFD700;
+    text-shadow: 6px 6px 0 #B22222, 10px 10px 0 rgba(0,0,0,0.4);
+    margin-bottom: 30px;
+    text-align: center;
+    animation: titulo-sheriff 2s ease infinite;
+    line-height: 1.2;
+}
+
+@keyframes titulo-sheriff {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+}
+
+.sheriff-insignia {
+    font-size: clamp(28px, 5vw, 42px);
+    background: #FFD700;
+    color: #B22222;
+    padding: 18px 50px;
+    border-radius: 100px;
+    border: 5px solid white;
+    margin-bottom: 70px;
+    font-weight: bold;
+    box-shadow: 0 10px 0 #B8860B;
+    animation: brillo-insignia 1.5s ease infinite;
+}
+
+@keyframes brillo-insignia {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.2); }
+}
+
+.botones-juegos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 80px;
+    padding: 40px;
+}
+
+.boton-juego {
+    width: min(500px, 85vw);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    animation: botonAparece 0.5s ease backwards;
+    text-align: center;
+    position: relative;
+}
+
+.boton-juego::before {
+    content: '👮‍♂️';
+    position: absolute;
+    top: -40px;
+    left: -40px;
+    font-size: 90px;
+    transform: rotate(-20deg);
+    animation: mover-estrella 2s ease infinite;
+}
+
+@keyframes mover-estrella {
+    0%, 100% { transform: rotate(-20deg) translateY(0); }
+    50% { transform: rotate(-20deg) translateY(-15px); }
+}
+
+.boton-juego:nth-child(1) { animation-delay: 0.2s; }
+.boton-juego:nth-child(2) { animation-delay: 0.4s; }
+.boton-juego:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes botonAparece {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.boton-juego:hover {
+    transform: scale(1.08);
+}
+
+.boton-juego:active {
+    transform: scale(0.95);
+}
+
+.boton-imagen {
+    width: 100%;
+    height: auto;
+    border-radius: 70px;
+    box-shadow: 0 20px 0 #B87333, 0 25px 35px rgba(0,0,0,0.4);
+    border: 10px solid #FFD700;
+}
+
+.boton-texto {
+    display: block;
+    font-size: 38px;
+    font-weight: bold;
+    color: #B22222;
+    margin-top: 30px;
+    text-shadow: 4px 4px 0 #FFD700;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 18px 25px;
+    border-radius: 70px;
+    border: 5px solid #FFD700;
+}
+
+/* ========== HEADER DE JUEGOS ========== */
+.juego-header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    z-index: 100;
+}
+
+.btn-volver {
+    background: #FFD700;
+    border: 5px solid #B22222;
+    border-radius: 70px;
+    padding: 22px 40px;
+    font-size: 32px;
+    font-weight: bold;
+    color: #B22222;
+    cursor: pointer;
+    box-shadow: 0 10px 0 #B8860B;
+    transition: all 0.1s ease;
+    touch-action: manipulation;
+}
+
+.btn-volver:active {
+    transform: translateY(10px);
+    box-shadow: none;
+}
+
+.nivel-indicador {
+    background: #FFD700;
+    padding: 18px 40px;
+    border-radius: 70px;
+    font-size: 36px;
+    font-weight: bold;
+    border: 5px solid #B22222;
+    box-shadow: 0 8px 0 #B8860B;
+    color: #B22222;
+}
+
+/* ========== JUEGO GUARDAR JUGUETES ========== */
+.cajas-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    padding: 40px 20px;
+    flex-wrap: wrap;
+    gap: 40px;
+    z-index: 2;
+}
+
+.caja {
+    position: relative;
+    width: min(300px, 38vw);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 8px solid #FFD700;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.4);
+    padding: 20px;
+}
+
+.caja.brillar {
+    animation: sheriff-brillo 0.5s ease infinite alternate;
+}
+
+@keyframes sheriff-brillo {
+    from { 
+        filter: brightness(1) drop-shadow(0 0 20px #FFD700); 
+        border-color: #FFD700;
+    }
+    to { 
+        filter: brightness(1.4) drop-shadow(0 0 50px #FFD700); 
+        border-color: #B22222;
+    }
+}
+
+.caja.rebotar {
+    animation: sheriff-rebote 0.4s ease;
+}
+
+@keyframes sheriff-rebote {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+.caja-imagen {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.caja-etiqueta {
+    font-size: 28px;
+    font-weight: bold;
+    color: #B22222;
+    background: #FFD700;
+    padding: 10px 25px;
+    border-radius: 50px;
+    margin-top: 15px;
+    border: 4px solid white;
+}
+
+.slot-container {
+    position: absolute;
+    bottom: 20%;
+    left: 15%;
+    width: 70%;
+    height: 40%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 12px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.juguetes-container {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 50px;
+    padding: 40px;
+    margin-bottom: 60px;
+    z-index: 5;
+}
+
+.juguete {
+    width: min(220px, 30vw);
+    height: min(220px, 30vw);
+    cursor: grab;
+    touch-action: none;
+    transition: transform 0.2s ease;
+    position: relative;
+    z-index: 10;
+    border: 6px solid #FFD700;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 15px;
+}
+
+.juguete:active {
+    cursor: grabbing;
+}
+
+.juguete.arrastrando {
+    transform: scale(1.3);
+    z-index: 100;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.4));
+    border-color: #B22222;
+}
+
+.juguete img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.juguete-colocado {
+    width: 45%;
+    height: auto;
+    max-width: 90px;
+    margin: 4px;
+    animation: entrarCaja 0.3s ease;
+    border: 4px solid #FFD700;
+    border-radius: 25px;
+    background: white;
+    padding: 6px;
+}
+
+@keyframes entrarCaja {
+    0% { transform: scale(0.5) translateY(-40px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* ========== JUEGO LIMPIAR EL AULA ========== */
+.mesa-container {
+    position: relative;
+    width: 95%;
+    max-width: 1200px;
+    margin: 40px auto;
+    border-radius: 70px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    border: 10px solid #FFD700;
+}
+
+.mesa-imagen {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.elementos-sobre-mesa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.elemento-sobre-mesa {
+    position: absolute;
+    width: min(150px, 20%);
+    height: auto;
+    cursor: grab;
+    pointer-events: auto;
+    transition: transform 0.2s ease;
+    z-index: 10;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+}
+
+.elemento-sobre-mesa.arrastrando {
+    transform: scale(1.4);
+    z-index: 1000;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.4));
+}
+
+.elemento-sobre-mesa img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border: 5px solid #FFD700;
+    border-radius: 40px;
+    background: white;
+    padding: 10px;
+}
+
+.mancha-sobre-mesa {
+    position: absolute;
+    width: min(130px, 18%);
+    height: auto;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 6;
+    animation: mancha-aparece 0.5s ease;
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,0.2));
+}
+
+@keyframes mancha-aparece {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.mancha-sobre-mesa.eliminando {
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+.cartuchera-mesa {
+    position: absolute;
+    width: min(220px, 25%);
+    height: auto;
+    cursor: pointer;
+    pointer-events: auto;
+    z-index: 15;
+    animation: cartuchera-brillo 2s ease infinite;
+    filter: drop-shadow(0 15px 20px rgba(0,0,0,0.3));
+}
+
+@keyframes cartuchera-brillo {
+    0%, 100% { filter: drop-shadow(0 15px 20px rgba(0,0,0,0.3)) brightness(1); }
+    50% { filter: drop-shadow(0 15px 35px #FFD700) brightness(1.1); }
+}
+
+.cartuchera-mesa img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border: 6px solid #FFD700;
+    border-radius: 50px;
+    background: white;
+    padding: 15px;
+}
+
+.cartuchera-mesa.llena {
+    animation: desaparecer 0.6s ease forwards;
+}
+
+@keyframes desaparecer {
+    to { opacity: 0; transform: scale(0); }
+}
+
+.agua-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+    opacity: 0.6;
+}
+
+.mensaje-ayuda {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #FFD700;
+    color: #B22222;
+    padding: 30px 60px;
+    border-radius: 100px;
+    border: 8px solid white;
+    font-size: 38px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    box-shadow: 0 15px 0 #B8860B, 0 20px 40px rgba(0,0,0,0.3);
+    z-index: 200;
+    animation: mensaje-flotar 2s ease infinite;
+}
+
+@keyframes mensaje-flotar {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-15px); }
+}
+
+.ayuda-icono {
+    font-size: 60px;
+}
+
+.ayuda-texto {
+    white-space: nowrap;
+}
+
+/* Estrellas */
+.estrellas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.estrella {
+    position: absolute;
+    font-size: 100px;
+    animation: sheriff-estrella 1.2s ease-out forwards;
+}
+
+@keyframes sheriff-estrella {
+    0% { 
+        opacity: 0; 
+        transform: scale(0.5) rotate(0deg); 
+        filter: drop-shadow(0 0 15px #FFD700);
+    }
+    50% { 
+        opacity: 1; 
+        transform: scale(2.5) rotate(180deg); 
+        filter: drop-shadow(0 0 40px #FFD700) drop-shadow(0 0 60px #B22222);
+    }
+    100% { 
+        opacity: 0; 
+        transform: scale(3.5) rotate(360deg); 
+        filter: drop-shadow(0 0 25px #FFD700);
+    }
+}
+
+/* ========== CONTROL DE MÚSICA ========== */
+.control-musica {
+    position: fixed;
+    bottom: 40px;
+    left: 40px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.btn-musica {
+    background: #FFD700;
+    border: 5px solid #B22222;
+    border-radius: 70px;
+    padding: 20px 35px;
+    font-size: 32px;
+    font-weight: bold;
+    color: #B22222;
+    cursor: pointer;
+    box-shadow: 0 10px 0 #B8860B;
+    transition: all 0.1s ease;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    touch-action: manipulation;
+    animation: musica-brillo 2s ease infinite;
+}
+
+@keyframes musica-brillo {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.1); }
+}
+
+.btn-musica:active {
+    transform: translateY(10px);
+    box-shadow: none;
+}
+
+.btn-musica.off {
+    background: #CCCCCC;
+    border-color: #666666;
+    color: #666666;
+    box-shadow: 0 10px 0 #444444;
+    animation: none;
+}
+
+.musica-icono {
+    font-size: 40px;
+}
+
+.musica-texto {
+    font-size: 28px;
+}
+
+.volumen-control {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px 30px;
+    border-radius: 50px;
+    border: 4px solid #FFD700;
+    margin-left: 15px;
+    opacity: 0;
+    transform: translateY(-15px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.volumen-control.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.volumen-control input[type=range] {
+    width: 200px;
+    height: 15px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: linear-gradient(90deg, #B22222, #FFD700);
+    border-radius: 30px;
+    outline: none;
+}
+
+.volumen-control input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 40px;
+    height: 40px;
+    background: #B22222;
+    border-radius: 50%;
+    border: 4px solid #FFD700;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.volumen-control input[type=range]::-moz-range-thumb {
+    width: 40px;
+    height: 40px;
+    background: #B22222;
+    border-radius: 50%;
+    border: 4px solid #FFD700;
+    cursor: pointer;
+}
+
+/* ========== JUEGO: EL CAMINO DEL SHERIFF ========== */
+.juego-camino {
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(5px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 30px;
+}
+
+.instrucciones-camino {
+    background: #FFD700;
+    padding: 15px 30px;
+    border-radius: 60px;
+    font-size: 28px;
+    font-weight: bold;
+    border: 4px solid #B22222;
+    color: #B22222;
+    box-shadow: 0 6px 0 #B8860B;
+}
+
+.camino-titulo {
+    text-align: center;
+    margin: 20px auto;
+    padding: 20px 40px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 60px;
+    max-width: 900px;
+    border: 5px solid #FFD700;
+}
+
+.camino-titulo h2 {
+    font-size: 48px;
+    color: #B22222;
+    text-shadow: 3px 3px 0 #FFD700;
+    margin-bottom: 10px;
+}
+
+.camino-titulo p {
+    font-size: 28px;
+    color: #333;
+}
+
+.laberinto-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    margin: 10px auto;
+    width: 100%;
+    max-width: 700px;
+}
+
+.laberinto-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    background: #8B4513;
+    padding: 20px;
+    border-radius: 40px;
+    border: 8px solid #FFD700;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+}
+
+.celda-laberinto {
+    background: #DEB887;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1 / 1;
+    padding: 5px;
+    transition: all 0.2s ease;
+    box-shadow: inset 0 -3px 0 #8B5A2B;
+}
+
+.celda-laberinto.pared {
+    background: #5D3A1A;
+    box-shadow: inset 0 -3px 0 #3E2A12;
+}
+
+.celda-laberinto img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+}
+
+.celda-laberinto.sheriff {
+    background: #FFD700;
+    animation: sheriff-brillo-celda 1.5s ease infinite;
+}
+
+@keyframes sheriff-brillo-celda {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.2); }
+}
+
+/* ========== CONTROLES TÁCTILES GRANDES ========== */
+.controles-tactiles {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin: 20px auto;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 70px;
+    border: 6px solid #FFD700;
+    box-shadow: 0 15px 0 #B8860B;
+}
+
+.fila-flechas {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+}
+
+.btn-flecha {
+    width: 100px;
+    height: 100px;
+    background: #FFD700;
+    border: 6px solid #B22222;
+    border-radius: 60px;
+    font-size: 60px;
+    cursor: pointer;
+    box-shadow: 0 12px 0 #B8860B;
+    transition: all 0.1s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #B22222;
+    touch-action: manipulation;
+    animation: flecha-brillo 2s ease infinite;
+}
+
+@keyframes flecha-brillo {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.btn-flecha:active {
+    transform: translateY(12px);
+    box-shadow: none;
+}
+
+/* Mensaje del Sheriff en el camino */
+.mensaje-sheriff-camino {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #FFF9E6;
+    padding: 20px 40px;
+    border-radius: 80px;
+    border: 5px solid #FFD700;
+    margin: 20px auto;
+    max-width: 800px;
+    box-shadow: 0 10px 0 #B8860B;
+}
+
+.sheriff-mini {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 4px solid #FFD700;
+    background: white;
+    padding: 5px;
+}
+
+.mensaje-texto {
+    font-size: 28px;
+    color: #B22222;
+    font-weight: bold;
+}
+
+/* Victoria */
+.victoria-camino {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.victoria-camino.mostrar {
+    display: flex;
+}
+
+.victoria-contenido {
+    background: #FFD700;
+    padding: 50px;
+    border-radius: 80px;
+    border: 8px solid white;
+    text-align: center;
+    max-width: 700px;
+    animation: victoria-aparece 0.5s ease;
+}
+
+@keyframes victoria-aparece {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.victoria-contenido h2 {
+    font-size: 80px;
+    color: #B22222;
+    margin-bottom: 20px;
+    text-shadow: 4px 4px 0 white;
+}
+
+.victoria-contenido p {
+    font-size: 36px;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+.btn-menu-camino {
+    background: #B22222;
+    color: #FFD700;
+    font-size: 36px;
+    padding: 20px 40px;
+    border: 5px solid white;
+    border-radius: 80px;
+    cursor: pointer;
+    box-shadow: 0 10px 0 #6B0F0F;
+    transition: all 0.1s ease;
+    font-weight: bold;
+}
+
+.btn-menu-camino:active {
+    transform: translateY(10px);
+    box-shadow: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .btn-flecha {
+        width: 80px;
+        height: 80px;
+        font-size: 50px;
+    }
+    
+    .camino-titulo h2 {
+        font-size: 32px;
+    }
+    
+    .camino-titulo p {
+        font-size: 22px;
+    }
+    
+    .mensaje-sheriff-camino {
+        padding: 15px 25px;
+    }
+    
+    .mensaje-texto {
+        font-size: 20px;
+    }
+    
+    .sheriff-mini {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .victoria-contenido h2 {
+        font-size: 50px;
+    }
+    
+    .victoria-contenido p {
+        font-size: 24px;
+    }
+    
+    .btn-menu-camino {
+        font-size: 24px;
+        padding: 15px 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .btn-flecha {
+        width: 70px;
+        height: 70px;
+        font-size: 40px;
+    }
+    
+    .fila-flechas {
+        gap: 15px;
+    }
+    
+    .camino-titulo h2 {
+        font-size: 24px;
+    }
+    
+    .camino-titulo p {
+        font-size: 18px;
+    }
+    
+    .mensaje-texto {
+        font-size: 16px;
+    }
+}

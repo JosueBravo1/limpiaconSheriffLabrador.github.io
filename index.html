@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=yes">
+    <title>Juegos del Aula - Con Sheriff Labrador</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Fondo dinámico según el juego -->
+        <div class="background" id="background"></div>
+        
+        <!-- Personaje Sheriff Labrador (siempre visible) -->
+        <div class="personaje-guia" id="personajeGuia">
+            <img src="imagenes/sheriff-labrador.png" alt="Sheriff Labrador" class="personaje-imagen sheriff" id="personajeImagen">
+            <div class="burbuja-habla sheriff-burbuja" id="burbujaHabla">
+                <span class="sheriff-titulo">👮‍♂️ Sheriff Labrador:</span>
+                <span class="sheriff-mensaje">¡Hola, amiguitos!</span>
+            </div>
+            <div class="sheriff-placa">⭐ SHERIFF ⭐</div>
+        </div>
+
+        <!-- Contenedor principal de pantallas -->
+        <div class="pantallas-container" id="pantallasContainer">
+            <!-- Pantalla de menú principal -->
+            <div class="pantalla menu-principal active" id="pantallaMenu">
+                <h1 class="titulo-juego">🎮 JUEGOS DEL AULA 🎮</h1>
+                <div class="sheriff-insignia">👮‍♂️ CON EL SHERIFF LABRADOR 👮‍♂️</div>
+                <div class="botones-juegos">
+                    <div class="boton-juego" id="btnJugarJuguetes">
+                        <img src="imagenes/boton-juguetes.jpg" alt="Guardar Juguetes" class="boton-imagen">
+                        <span class="boton-texto">🧸 GUARDAR JUGUETES 🧸</span>
+                    </div>
+                    <div class="boton-juego" id="btnJugarLimpiar">
+                        <img src="imagenes/boton-limpiar.jpg" alt="Limpiar la Mesa" class="boton-imagen">
+                        <span class="boton-texto">🧼 LIMPIAR EL AULA 🧼</span>
+                    </div>
+                    <div class="boton-juego" id="btnJugarCamino">
+                        <img src="imagenes/boton-camino.webp" alt="El Camino del Sheriff" class="boton-imagen">
+                        <span class="boton-texto">🛣️ EL CAMINO DEL SHERIFF 🛣️</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pantalla del juego Guardar Juguetes -->
+            <div class="pantalla juego-juguetes" id="pantallaJuguetes">
+                <div class="juego-header">
+                    <button class="btn-volver" id="btnVolverJuguetes">⬅️ VOLVER</button>
+                    <div class="nivel-indicador" id="nivelJuguetes">NIVEL 1/3</div>
+                </div>
+                
+                <!-- Cajas contenedoras GRANDES -->
+                <div class="cajas-container" id="cajasContainerJuguetes">
+                    <div class="caja" id="caja-pelotas" data-tipo="pelota">
+                        <img src="imagenes/caja-pelotas.png" alt="Caja de pelotas" class="caja-imagen">
+                        <div class="slot-container" id="slot-pelotas"></div>
+                        <div class="caja-etiqueta">⚽ PELOTAS</div>
+                    </div>
+                    <div class="caja" id="caja-bloques" data-tipo="bloques">
+                        <img src="imagenes/caja-bloques.png" alt="Caja de bloques" class="caja-imagen">
+                        <div class="slot-container" id="slot-bloques"></div>
+                        <div class="caja-etiqueta">🧱 BLOQUES</div>
+                    </div>
+                    <div class="caja" id="caja-libros" data-tipo="libro">
+                        <img src="imagenes/caja-libros.png" alt="Caja de libros" class="caja-imagen">
+                        <div class="slot-container" id="slot-libros"></div>
+                        <div class="caja-etiqueta">📚 LIBROS</div>
+                    </div>
+                </div>
+
+                <!-- Juguetes GRANDES -->
+                <div class="juguetes-container" id="juguetesContainer"></div>
+            </div>
+
+            <!-- Pantalla del juego Limpiar el Aula -->
+            <div class="pantalla juego-limpiar" id="pantallaLimpiar">
+                <div class="juego-header">
+                    <button class="btn-volver" id="btnVolverLimpiar">⬅️ VOLVER</button>
+                    <div class="nivel-indicador" id="nivelLimpiar">NIVEL 1/3</div>
+                </div>
+
+                <!-- Mesa GRANDE con todos los elementos encima -->
+                <div class="mesa-container" id="mesaContainer">
+                    <img src="imagenes/mesa.png" alt="Mesa" class="mesa-imagen">
+                    
+                    <!-- CONTENEDOR DE ELEMENTOS SOBRE LA MESA -->
+                    <div class="elementos-sobre-mesa" id="elementosSobreMesa"></div>
+                    
+                    <!-- Marcas de agua (efecto visual) -->
+                    <canvas class="agua-canvas" id="aguaCanvas"></canvas>
+                </div>
+
+                <!-- Mensajes de ayuda GRANDES -->
+                <div class="mensaje-ayuda" id="mensajeAyuda">
+                    <span class="ayuda-icono">👆</span>
+                    <span class="ayuda-texto" id="ayudaTexto">¡Arrastra los lápices a la cartuchera!</span>
+                </div>
+            </div>
+
+            <!-- Pantalla del juego El Camino del Sheriff Labrador -->
+            <div class="pantalla juego-camino" id="pantallaCamino">
+                <div class="juego-header">
+                    <button class="btn-volver" id="btnVolverCamino">⬅️ VOLVER</button>
+                    <div class="instrucciones-camino">🛣️ EL CAMINO DEL SHERIFF 🛣️</div>
+                </div>
+
+                <!-- Título del juego -->
+                <div class="camino-titulo">
+                    <h2>¡Ayuda al Sheriff Labrador a lavarse las manos!</h2>
+                    <p>Toca las flechas para mover al Sheriff</p>
+                </div>
+
+                <!-- Laberinto -->
+                <div class="laberinto-container" id="laberintoContainer">
+                    <div class="laberinto-grid" id="laberintoGrid"></div>
+                </div>
+
+                <!-- Controles táctiles GRANDES para móviles -->
+                <div class="controles-tactiles" id="controlesTactiles">
+                    <div class="fila-flechas">
+                        <button class="btn-flecha" id="btnArriba">⬆️</button>
+                    </div>
+                    <div class="fila-flechas">
+                        <button class="btn-flecha" id="btnIzquierda">⬅️</button>
+                        <button class="btn-flecha" id="btnAbajo">⬇️</button>
+                        <button class="btn-flecha" id="btnDerecha">➡️</button>
+                    </div>
+                </div>
+
+                <!-- Mensaje de ayuda del Sheriff -->
+                <div class="mensaje-sheriff-camino" id="mensajeSheriffCamino">
+                    <img src="imagenes/sheriff-labrador.png" alt="Sheriff" class="sheriff-mini">
+                    <span class="mensaje-texto" id="mensajeTextoCamino">¡Debo ir a lavarme las manos después de limpiar el aula!</span>
+                </div>
+
+                <!-- Mensaje de victoria (oculto inicialmente) -->
+                <div class="victoria-camino" id="victoriaCamino">
+                    <div class="victoria-contenido">
+                        <h2>¡Excelente!</h2>
+                        <p>El Sheriff Labrador se lavó las manos. ¡Muy bien!</p>
+                        <button class="btn-menu-camino" id="btnMenuCamino">Volver al menú de juegos</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estrellas GRANDES para celebraciones -->
+        <div class="estrellas-container" id="estrellasContainer"></div>
+
+        <!-- Contenedor de música de fondo (solo MP3) -->
+        <div class="musica-container" style="display: none;">
+            <audio id="musicaFondo" loop preload="auto">
+                <source src="sonidos/musica-fondo.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <!-- Contenedor de sonidos -->
+        <div class="sonidos-container" style="display: none;">
+            <audio id="sonido-pop" preload="auto">
+                <source src="sonidos/pop.mp3" type="audio/mpeg">
+            </audio>
+            <audio id="sonido-aplausos" preload="auto">
+                <source src="sonidos/aplausos.mp3" type="audio/mpeg">
+            </audio>
+            <audio id="sonido-error" preload="auto">
+                <source src="sonidos/error.mp3" type="audio/mpeg">
+            </audio>
+            <audio id="sonido-agua" preload="auto">
+                <source src="sonidos/agua.mp3" type="audio/mpeg">
+            </audio>
+            <audio id="sonido-lapiz" preload="auto">
+                <source src="sonidos/lapiz.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <!-- Botón de control de música (visible) -->
+        <div class="control-musica" id="controlMusica">
+            <button class="btn-musica" id="btnMusica">
+                <span class="musica-icono" id="musicaIcono">🔊</span>
+                <span class="musica-texto" id="musicaTexto">Música</span>
+            </button>
+            <div class="volumen-control" id="volumenControl">
+                <input type="range" id="volumenSlider" min="0" max="1" step="0.1" value="0.5">
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
